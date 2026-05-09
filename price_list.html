@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEM KATALOG SABLON — MASTER SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2eb;
+    --accent: #e84c2b;
+    --accent2: #2b6ce8;
+    --gold: #c8952a;
+    --mid: #6b6660;
+    --border: #d4cfc7;
+    --card: #ffffff;
+    --green: #1a7a4a;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+    border-bottom: 3px solid var(--accent);
+  }
+  nav a {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #aaa;
+    text-decoration: none;
+    padding: 12px 16px;
+    white-space: nowrap;
+    border-right: 1px solid #222;
+    transition: all .2s;
+  }
+  nav a:hover, nav a.active { color: var(--accent); background: #1a1a1a; }
+  nav .logo {
+    padding: 12px 20px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 13px;
+    color: white;
+    border-right: 2px solid var(--accent);
+    min-width: fit-content;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 60px 40px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: white;
+    padding: 60px 40px;
+    max-width: 100%;
+    border-bottom: 4px solid var(--accent);
+  }
+  .hero .section-label { color: var(--accent); }
+  .hero h1 { color: white; }
+  .hero p { color: #aaa; max-width: 600px; font-size: 15px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-stat {
+    background: #1a1a1a;
+    padding: 20px;
+    border-top: 3px solid var(--accent);
+  }
+  .hero-stat .num {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: #777;
+    margin-top: 4px;
+    font-family: var(--mono);
+  }
+
+  /* ARCHITECTURE */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .arch-layer {
+    padding: 28px;
+    background: var(--card);
+    border-top: 4px solid;
+  }
+  .arch-layer.a { border-color: var(--accent2); }
+  .arch-layer.b { border-color: var(--accent); }
+  .arch-layer.c { border-color: var(--green); }
+  .arch-layer .layer-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .5;
+    margin-bottom: 8px;
+  }
+  .arch-layer ul {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .arch-layer ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .arch-layer ul li::before {
+    content: '—';
+    color: var(--mid);
+    flex-shrink: 0;
+    font-family: var(--mono);
+  }
+  .flow-arrow {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--border);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arch-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0;
+    margin-top: 32px;
+  }
+
+  /* PACKAGES */
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .pkg-card {
+    background: var(--card);
+    padding: 28px 24px;
+    border-top: 5px solid;
+    position: relative;
+  }
+  .pkg-card.basic { border-color: #888; }
+  .pkg-card.standard { border-color: var(--accent2); }
+  .pkg-card.premium { border-color: var(--gold); }
+  .pkg-card.custom { border-color: var(--accent); border-style: dashed; }
+  .pkg-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .pkg-card.basic .pkg-badge { background: #eee; color: #888; }
+  .pkg-card.standard .pkg-badge { background: #e8f0ff; color: var(--accent2); }
+  .pkg-card.premium .pkg-badge { background: #fff8e6; color: var(--gold); }
+  .pkg-card.custom .pkg-badge { background: #ffe8e4; color: var(--accent); }
+  .pkg-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .pkg-tagline {
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .pkg-price {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pkg-price-note {
+    font-size: 11px;
+    color: var(--mid);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+  }
+  .pkg-features {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .pkg-features li {
+    font-size: 12.5px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .pkg-features li .ico { flex-shrink: 0; }
+  .pkg-target {
+    background: var(--paper);
+    padding: 12px;
+    font-size: 11.5px;
+    color: var(--mid);
+    border-left: 3px solid var(--border);
+  }
+  .pkg-target strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  /* PRICING TABLE */
+  .price-section { background: var(--ink); color: white; max-width: 100%; }
+  .price-section .section-label { color: var(--accent); }
+  .price-section h2 { color: white; }
+  .price-section p { color: #aaa; }
+  .price-inner { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  thead th {
+    background: #1a1a1a;
+    color: var(--accent);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent);
+  }
+  tbody tr { border-bottom: 1px solid #222; }
+  tbody tr:hover { background: #111; }
+  tbody td {
+    padding: 11px 16px;
+    color: #ccc;
+  }
+  tbody td:first-child { color: white; font-weight: 700; }
+  .price-highlight { color: var(--accent) !important; font-weight: 700; }
+  .price-best { color: var(--gold) !important; font-weight: 700; }
+
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 24px;
+  }
+  .var-card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-left: 3px solid;
+  }
+  .var-card.v1 { border-color: var(--accent2); }
+  .var-card.v2 { border-color: var(--gold); }
+  .var-card.v3 { border-color: var(--accent); }
+  .var-card.v4 { border-color: var(--green); }
+  .var-card h3 { color: white; font-size: 13px; margin-bottom: 10px; }
+  .var-rule {
+    font-size: 11px;
+    color: #777;
+    padding: 5px 0;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex; justify-content: space-between;
+  }
+  .var-rule span:last-child { color: #ccc; }
+
+  /* SELF SERVICE */
+  .ss-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .ss-card {
+    background: var(--card);
+    padding: 24px;
+    border-top: 3px solid var(--border);
+  }
+  .ss-step {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--border);
+    margin-bottom: 12px;
+  }
+
+  .decision-tree {
+    background: var(--card);
+    padding: 32px;
+    margin-top: 32px;
+    border: 2px solid var(--border);
+  }
+  .dt-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .dt-q {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .dt-a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dt-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    background: var(--paper);
+  }
+  .dt-option .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    font-weight: 700;
+  }
+  .tag-basic { background: #eee; color: #888; }
+  .tag-standard { background: #e8f0ff; color: var(--accent2); }
+  .tag-premium { background: #fff8e6; color: var(--gold); }
+  .tag-custom { background: #ffe8e4; color: var(--accent); }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .faq-q {
+    font-weight: 600;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .faq-q::before {
+    content: 'Q';
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--accent);
+    color: white;
+    padding: 2px 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: var(--mid);
+    padding-left: 30px;
+    line-height: 1.7;
+  }
+
+  /* FORMAT MULTI PLATFORM */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .platform-card {
+    padding: 28px;
+  }
+  .platform-card.pdf { background: #fff5f3; border-top: 4px solid var(--accent); }
+  .platform-card.notion { background: #f3f5ff; border-top: 4px solid var(--accent2); }
+  .platform-card.ig { background: #fff9f0; border-top: 4px solid var(--gold); }
+  .platform-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .platform-card ul {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .platform-card ul li {
+    font-size: 12.5px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--mid);
+  }
+  .platform-card ul li strong { color: var(--ink); }
+
+  /* CHAT TEMPLATE */
+  .chat-section { background: #0a1628; max-width: 100%; }
+  .chat-inner { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+  .chat-section .section-label { color: var(--accent2); }
+  .chat-section h2 { color: white; }
+
+  .chat-box {
+    background: #0f1d35;
+    border: 1px solid #1e3a5f;
+    border-radius: 0;
+    padding: 24px;
+    margin-top: 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #7ec8e3;
+    line-height: 1.9;
+    white-space: pre-wrap;
+  }
+  .chat-box .var { color: var(--accent); font-weight: 700; }
+  .chat-box .comment { color: #3a6080; }
+
+  .brief-box {
+    background: #111;
+    border: 1px solid #222;
+    padding: 24px;
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #ccc;
+    line-height: 2;
+  }
+  .brief-box .field { color: var(--gold); }
+  .brief-box .value { color: white; }
+
+  /* FLOW */
+  .flow-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .flow-step {
+    background: var(--card);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  .flow-num {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--border);
+  }
+  .flow-step h3 { margin-bottom: 4px; font-size: 14px; }
+  .flow-step p { font-size: 12px; color: var(--mid); }
+  .flow-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .tag-auto { background: #e8f5ee; color: var(--green); }
+  .tag-manual { background: #fff0ee; color: var(--accent); }
+  .tag-system { background: #e8f0ff; color: var(--accent2); }
+
+  /* QC */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .risk-card {
+    background: var(--card);
+    padding: 24px;
+    border-left: 4px solid;
+  }
+  .risk-card.high { border-color: var(--accent); }
+  .risk-card.med { border-color: var(--gold); }
+  .risk-card.low { border-color: var(--green); }
+  .risk-level {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .risk-card.high .risk-level { color: var(--accent); }
+  .risk-card.med .risk-level { color: var(--gold); }
+  .risk-card.low .risk-level { color: var(--green); }
+  .risk-solution {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--paper);
+    font-size: 12px;
+    border-left: 3px solid var(--border);
+  }
+  .risk-solution strong { display: block; font-size: 11px; color: var(--mid); margin-bottom: 4px; font-family: var(--mono); letter-spacing: 1px; }
+
+  /* UPDATE SYSTEM */
+  .update-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .update-card {
+    background: var(--card);
+    padding: 24px;
+    border-top: 3px solid var(--border);
+  }
+  .code-block {
+    background: var(--ink);
+    color: #7ec8e3;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 16px;
+    margin-top: 12px;
+    line-height: 1.8;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .code-block .key { color: var(--gold); }
+  .code-block .val { color: #a8ff78; }
+  .code-block .comment { color: #444; }
+
+  /* EFFICIENCY */
+  .eff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .eff-card {
+    background: var(--card);
+    padding: 28px;
+  }
+  .eff-metric {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .eff-metric.red { color: var(--accent); }
+  .eff-metric.blue { color: var(--accent2); }
+  .eff-metric.green { color: var(--green); }
+  .eff-label { font-size: 12px; color: var(--mid); margin-bottom: 16px; }
+  .eff-detail { font-size: 12px; line-height: 1.8; }
+  .eff-detail li { color: var(--mid); list-style: none; padding: 3px 0; border-bottom: 1px solid var(--border); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .arch-flow, .pkg-grid, .ss-grid, .platform-grid, .var-grid, .eff-grid, .update-grid {
+      grid-template-columns: 1fr;
+    }
+    .arch-grid { grid-template-columns: 1fr; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .dt-row { grid-template-columns: 1fr; }
+    section, .price-inner, .chat-inner { padding: 40px 20px; }
+  }
+
+  /* PRINT */
+  .print-note {
+    background: #fff8e6;
+    border: 1px dashed var(--gold);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 40px;
+    font-family: var(--mono);
+  }
+
+  .tag-chip {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 3px 7px;
+    border: 1px solid;
+    display: inline-block;
+    margin: 2px;
+  }
+  .chip-dtf { border-color: var(--accent); color: var(--accent); }
+  .chip-plas { border-color: var(--accent2); color: var(--accent2); }
+  .chip-poly { border-color: var(--gold); color: var(--gold); }
+  .chip-bor { border-color: var(--green); color: var(--green); }
+
+  .note-box {
+    background: var(--paper);
+    border-left: 4px solid var(--gold);
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--mid);
+    margin: 12px 0;
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* SIMULATOR */
+  .sim-box {
+    background: var(--ink);
+    padding: 32px;
+    margin-top: 32px;
+    color: white;
+  }
+  .sim-box h3 { color: white; font-size: 16px; margin-bottom: 20px; }
+  .sim-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .sim-field label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #777;
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .sim-field select, .sim-field input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    appearance: none;
+  }
+  .sim-result {
+    background: #1a1a1a;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .sim-result-item .lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .sim-result-item .val {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .sim-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    margin-top: 16px;
+    width: 100%;
+  }
+  .sim-btn:hover { background: #c43a20; }
+
+  .ig-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 24px;
+  }
+  .ig-slide {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ig-slide.s1 { background: var(--ink); }
+  .ig-slide.s2 { background: var(--accent2); }
+  .ig-slide.s3 { background: var(--accent); }
+  .ig-slide.s4 { background: var(--gold); }
+  .ig-slide.s5 { background: var(--green); }
+  .ig-slide.s6 { background: #1a1a1a; }
+  .ig-slide-num {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+  }
+  .ig-slide h3 {
+    color: white;
+    font-size: clamp(12px, 2vw, 16px);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .ig-slide p {
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+    font-family: var(--mono);
+  }
+  .ig-bg-text {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: var(--display);
+    font-size: 60px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 24px;
+  }
+  .kpi-card {
+    background: var(--card);
+    padding: 20px;
+    border-top: 3px solid var(--border);
+    text-align: center;
+  }
+  .kpi-num {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+  .kpi-lbl { font-size: 11px; color: var(--mid); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">KATALOG.SYS</div>
+  <a href="#arsitektur">01 Arsitektur</a>
+  <a href="#paket">02 Paket</a>
+  <a href="#harga">03 Harga</a>
+  <a href="#selfservice">04 Self-Service</a>
+  <a href="#platform">05 Platform</a>
+  <a href="#update">06 Update</a>
+  <a href="#order">07 Order Flow</a>
+  <a href="#qc">08 QC & Error</a>
+  <a href="#efisiensi">09 Efisiensi</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="max-width:1200px;margin:0 auto;padding:0 40px">
+    <div class="section-label">MASTER SYSTEM DOCUMENT v1.0</div>
+    <h1>SISTEM KATALOG<br>SABLON TERINTEGRASI</h1>
+    <p>Arsitektur operasional lengkap untuk vendor sablon DTF, Plastisol, Polyflex & Bordir. Dirancang untuk skala UMKM–Menengah Indonesia.</p>
+    <div class="hero-grid" style="padding:0">
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Layer Sistem</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">Paket Produk</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Platform Output</div></div>
+      <div class="hero-stat"><div class="num">-70%</div><div class="lbl">Beban Admin</div></div>
+      <div class="hero-stat"><div class="num">8</div><div class="lbl">Tier Harga</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="lbl">Modular & Updatable</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: ARSITEKTUR ==================== -->
+<section id="arsitektur">
+  <div class="section-label">SECTION 01 — ARCHITECTURE</div>
+  <h2>Arsitektur Sistem Katalog (3-Layer Model)</h2>
+  <p style="color:var(--mid);max-width:600px">Sistem dibangun dalam 3 layer terpisah agar update di satu layer tidak merusak layer lain. Setiap layer punya audience, format, dan tujuan berbeda.</p>
+
+  <div class="arch-flow">
+    <div class="arch-layer a">
+      <div class="layer-id">LAYER A — DATABASE</div>
+      <h3>📦 Database Produk</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:8px">Data mentah. Tidak pernah dilihat customer langsung.</p>
+      <ul>
+        <li>Nama & kode produk</li>
+        <li>Harga pokok produksi (HPP)</li>
+        <li>Harga jual per tier qty</li>
+        <li>Teknik sablon per paket</li>
+        <li>Jenis bahan yang support</li>
+        <li>Variabel harga (warna, finishing)</li>
+        <li>Waktu produksi per paket</li>
+        <li>Minimum order quantity (MOQ)</li>
+        <li>Catatan teknis produksi</li>
+        <li>Riwayat perubahan harga</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Format:</strong> Google Sheet (tab DATABASE) — hanya diakses owner & admin</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="arch-layer b">
+      <div class="layer-id">LAYER B — KATALOG CUSTOMER</div>
+      <h3>🎯 Front-End Customer</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:8px">Versi yang dilihat & dibaca customer. Fokus pada keputusan cepat.</p>
+      <ul>
+        <li>Nama paket (bukan teknik)</li>
+        <li>Harga sudah final per tier</li>
+        <li>Apa yang didapat (benefit)</li>
+        <li>Cocok untuk siapa</li>
+        <li>Estimasi waktu selesai</li>
+        <li>Panduan pilih paket</li>
+        <li>Simulasi harga</li>
+        <li>FAQ customer</li>
+        <li>Cara order</li>
+        <li>Contoh hasil (visual)</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Format:</strong> PDF + Instagram Carousel + Halaman Notion publik</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="arch-layer c">
+      <div class="layer-id">LAYER C — OPERASIONAL</div>
+      <h3>⚙️ Internal Admin & Produksi</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:8px">Panduan kerja tim. Tidak untuk customer.</p>
+      <ul>
+        <li>SOP setiap paket</li>
+        <li>Checklist brief produksi</li>
+        <li>Parameter teknis sablon</li>
+        <li>Aturan revisi & limit</li>
+        <li>Template chat admin</li>
+        <li>Form order & brief</li>
+        <li>Jadwal produksi</li>
+        <li>QC checklist per paket</li>
+        <li>Eskalasi masalah</li>
+        <li>Log perubahan sistem</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Format:</strong> Notion internal (restricted) + Google Sheet tab OPS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: PAKET ==================== -->
+<section id="paket">
+  <div class="section-label">SECTION 02 — PRODUCT PACKAGES</div>
+  <h2>Sistem Paket Produk</h2>
+  <p style="color:var(--mid);max-width:700px">4 paket dengan positioning jelas, tidak overlap. Setiap paket menjawab kebutuhan segment berbeda. Customer cukup tahu paket — bukan teknik sablon.</p>
+
+  <div class="pkg-grid">
+
+    <!-- BASIC -->
+    <div class="pkg-card basic">
+      <div class="pkg-badge">01 — BASIC</div>
+      <div class="pkg-name">BASIC</div>
+      <div class="pkg-tagline">Untuk kebutuhan seragam & kaos biasa. Kualitas standar, harga paling terjangkau.</div>
+      <div class="pkg-price">Rp 45.000</div>
+      <div class="pkg-price-note">/ pcs · min. 12 pcs · 1 warna</div>
+      <ul class="pkg-features">
+        <li><span class="ico">✓</span> Teknik: DTF atau Plastisol 1 warna</li>
+        <li><span class="ico">✓</span> Bahan: Cotton 20s / 24s</li>
+        <li><span class="ico">✓</span> Ukuran desain maks. A4</li>
+        <li><span class="ico">✓</span> 1 titik sablon (depan atau belakang)</li>
+        <li><span class="ico">✓</span> Estimasi selesai: 5–7 hari kerja</li>
+        <li><span class="ico">✓</span> Revisi desain: 1x</li>
+        <li><span class="ico">✗</span> Finishing khusus</li>
+        <li><span class="ico">✗</span> Label baju custom</li>
+      </ul>
+      <div class="pkg-target">
+        <strong>🎯 Cocok untuk:</strong>
+        Komunitas, seragam kantor sederhana, kaos event, pemula yang mau coba order pertama kali.
+      </div>
+      <div style="margin-top:12px">
+        <span class="tag-chip chip-dtf">DTF</span>
+        <span class="tag-chip chip-plas">PLASTISOL</span>
+      </div>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="pkg-card standard">
+      <div class="pkg-badge">02 — STANDARD</div>
+      <div class="pkg-name">STANDARD</div>
+      <div class="pkg-tagline">Pilihan terlaris. Kualitas bagus, multi-warna, cocok untuk brand kecil & reseller.</div>
+      <div class="pkg-price">Rp 65.000</div>
+      <div class="pkg-price-note">/ pcs · min. 12 pcs · maks. 4 warna</div>
+      <ul class="pkg-features">
+        <li><span class="ico">✓</span> Teknik: DTF full color atau Plastisol multi-warna</li>
+        <li><span class="ico">✓</span> Bahan: Cotton 20s / 24s / 30s</li>
+        <li><span class="ico">✓</span> Ukuran desain maks. A3</li>
+        <li><span class="ico">✓</span> 2 titik sablon (depan + belakang/lengan)</li>
+        <li><span class="ico">✓</span> Estimasi selesai: 7–10 hari kerja</li>
+        <li><span class="ico">✓</span> Revisi desain: 2x</li>
+        <li><span class="ico">✓</span> Label cutting (tanpa custom)</li>
+        <li><span class="ico">✗</span> Label woven/bordir custom</li>
+      </ul>
+      <div class="pkg-target">
+        <strong>🎯 Cocok untuk:</strong>
+        Brand lokal, toko online, merchandise komunitas, kaos promosi korporat, reseller.
+      </div>
+      <div style="margin-top:12px">
+        <span class="tag-chip chip-dtf">DTF</span>
+        <span class="tag-chip chip-plas">PLASTISOL</span>
+        <span class="tag-chip chip-poly">POLYFLEX</span>
+      </div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pkg-card premium">
+      <div class="pkg-badge">03 — PREMIUM</div>
+      <div class="pkg-name">PREMIUM</div>
+      <div class="pkg-tagline">Untuk brand yang peduli detail. Material premium, teknik terbaik, finishing professional.</div>
+      <div class="pkg-price">Rp 110.000</div>
+      <div class="pkg-price-note">/ pcs · min. 24 pcs · full color + bordir</div>
+      <ul class="pkg-features">
+        <li><span class="ico">✓</span> Teknik: Bordir + DTF/Polyflex kombinasi</li>
+        <li><span class="ico">✓</span> Bahan: Cotton 30s / Lacoste / Drill</li>
+        <li><span class="ico">✓</span> Ukuran desain bebas (sesuai kebutuhan)</li>
+        <li><span class="ico">✓</span> Hingga 4 titik (depan, belakang, lengan, dada)</li>
+        <li><span class="ico">✓</span> Estimasi selesai: 10–14 hari kerja</li>
+        <li><span class="ico">✓</span> Revisi desain: 3x</li>
+        <li><span class="ico">✓</span> Label woven/bordir custom</li>
+        <li><span class="ico">✓</span> Packing individual (polybag)</li>
+      </ul>
+      <div class="pkg-target">
+        <strong>🎯 Cocok untuk:</strong>
+        Brand fashion lokal, merchandise korporat eksklusif, kaos event premium, produk reseller high-end.
+      </div>
+      <div style="margin-top:12px">
+        <span class="tag-chip chip-dtf">DTF</span>
+        <span class="tag-chip chip-poly">POLYFLEX</span>
+        <span class="tag-chip chip-bor">BORDIR</span>
+      </div>
+    </div>
+
+    <!-- CUSTOM -->
+    <div class="pkg-card custom">
+      <div class="pkg-badge">04 — CUSTOM</div>
+      <div class="pkg-name">CUSTOM</div>
+      <div class="pkg-tagline">Tidak masuk paket mana pun? Kami bantu hitung khusus. Konsultasi wajib sebelum harga keluar.</div>
+      <div class="pkg-price">Negotiable</div>
+      <div class="pkg-price-note">/ disesuaikan brief · min. qty fleksibel</div>
+      <ul class="pkg-features">
+        <li><span class="ico">✓</span> Semua teknik sablon available</li>
+        <li><span class="ico">✓</span> Semua jenis bahan bisa dikombinasi</li>
+        <li><span class="ico">✓</span> Tidak ada batasan titik sablon</li>
+        <li><span class="ico">✓</span> Waktu produksi disepakati</li>
+        <li><span class="ico">✓</span> Revisi: sesuai kesepakatan</li>
+        <li><span class="ico">✓</span> Full packaging solution</li>
+        <li><span class="ico">!</span> Harga dihitung setelah brief lengkap</li>
+        <li><span class="ico">!</span> Wajib DP 50% sebelum produksi</li>
+      </ul>
+      <div class="pkg-target">
+        <strong>🎯 Cocok untuk:</strong>
+        Brand besar, order skala besar (500+ pcs), kebutuhan teknik kombinasi kompleks, project merchandise eksklusif.
+      </div>
+      <div style="margin-top:12px">
+        <span class="tag-chip chip-dtf">DTF</span>
+        <span class="tag-chip chip-plas">PLASTISOL</span>
+        <span class="tag-chip chip-poly">POLYFLEX</span>
+        <span class="tag-chip chip-bor">BORDIR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: HARGA ==================== -->
+<div class="price-section" id="harga">
+<div class="price-inner">
+  <div class="section-label">SECTION 03 — DYNAMIC PRICING SYSTEM</div>
+  <h2 style="color:white">Sistem Harga Dinamis</h2>
+  <p>Harga dihitung dari: <strong style="color:var(--gold)">Harga Dasar Paket</strong> + <strong style="color:var(--accent)">Variabel Qty</strong> + <strong style="color:var(--accent2)">Variabel Warna</strong> + <strong style="color:var(--green)">Add-On</strong></p>
+
+  <h3 style="color:var(--gold);margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:2px">TABEL 1 — HARGA DASAR PER PAKET (SEBELUM VARIABEL)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>PAKET</th>
+        <th>TEKNIK UTAMA</th>
+        <th>HARGA 12–24 PCS</th>
+        <th>HARGA 25–49 PCS</th>
+        <th>HARGA 50–99 PCS</th>
+        <th>HARGA 100–199 PCS</th>
+        <th>HARGA 200+ PCS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>BASIC</td>
+        <td>DTF / Plastisol 1 warna</td>
+        <td class="price-highlight">Rp 45.000</td>
+        <td>Rp 42.000</td>
+        <td>Rp 38.000</td>
+        <td>Rp 35.000</td>
+        <td class="price-best">Rp 32.000</td>
+      </tr>
+      <tr>
+        <td>STANDARD</td>
+        <td>DTF Full / Plastisol multi</td>
+        <td class="price-highlight">Rp 65.000</td>
+        <td>Rp 60.000</td>
+        <td>Rp 55.000</td>
+        <td>Rp 50.000</td>
+        <td class="price-best">Rp 45.000</td>
+      </tr>
+      <tr>
+        <td>PREMIUM</td>
+        <td>Bordir + DTF/Polyflex</td>
+        <td class="price-highlight">Rp 110.000</td>
+        <td>Rp 100.000</td>
+        <td>Rp 92.000</td>
+        <td>Rp 85.000</td>
+        <td class="price-best">Rp 78.000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:var(--gold);margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:2px">TABEL 2 — VARIABEL TAMBAH BIAYA (ADD-ON PRICING LOGIC)</h3>
+  <div class="var-grid">
+    <div class="var-card v1">
+      <h3>🎨 Tambah Warna Sablon</h3>
+      <p style="font-size:11px;color:#666;margin-bottom:10px;font-family:var(--mono)">(Untuk teknik plastisol — DTF tidak berlaku)</p>
+      <div class="var-rule"><span>1 warna (sudah termasuk)</span><span>+Rp 0</span></div>
+      <div class="var-rule"><span>2 warna</span><span>+Rp 3.000/pcs</span></div>
+      <div class="var-rule"><span>3 warna</span><span>+Rp 5.500/pcs</span></div>
+      <div class="var-rule"><span>4 warna (maks. Standard)</span><span>+Rp 8.000/pcs</span></div>
+      <div class="var-rule"><span>5+ warna → rekomendasi DTF</span><span>GRATIS (inkl.)</span></div>
+    </div>
+    <div class="var-card v2">
+      <h3>👕 Upgrade Bahan</h3>
+      <p style="font-size:11px;color:#666;margin-bottom:10px;font-family:var(--mono)">(Harga per pcs di atas harga paket)</p>
+      <div class="var-rule"><span>Cotton 20s (default Basic)</span><span>+Rp 0</span></div>
+      <div class="var-rule"><span>Cotton 24s</span><span>+Rp 5.000/pcs</span></div>
+      <div class="var-rule"><span>Cotton 30s Combed</span><span>+Rp 10.000/pcs</span></div>
+      <div class="var-rule"><span>Lacoste / Polo</span><span>+Rp 25.000/pcs</span></div>
+      <div class="var-rule"><span>Drill / Oxford</span><span>+Rp 30.000/pcs</span></div>
+    </div>
+    <div class="var-card v3">
+      <h3>✨ Finishing Tambahan</h3>
+      <p style="font-size:11px;color:#666;margin-bottom:10px;font-family:var(--mono)">(Opsional, per pcs)</p>
+      <div class="var-rule"><span>Label cutting (potong neck tag)</span><span>+Rp 2.000/pcs</span></div>
+      <div class="var-rule"><span>Label woven jahit (custom)</span><span>+Rp 5.000/pcs</span></div>
+      <div class="var-rule"><span>Packing polybag per pcs</span><span>+Rp 2.500/pcs</span></div>
+      <div class="var-rule"><span>Hangtag custom (cetak)</span><span>+Rp 1.500/pcs</span></div>
+      <div class="var-rule"><span>Nomor punggung</span><span>+Rp 3.000/pcs</span></div>
+    </div>
+    <div class="var-card v4">
+      <h3>📍 Titik Sablon Tambahan</h3>
+      <p style="font-size:11px;color:#666;margin-bottom:10px;font-family:var(--mono)">(Di atas titik default paket)</p>
+      <div class="var-rule"><span>Lengan kiri/kanan (kecil)</span><span>+Rp 5.000/pcs</span></div>
+      <div class="var-rule"><span>Dada kiri/kanan (kecil)</span><span>+Rp 5.000/pcs</span></div>
+      <div class="var-rule"><span>Kerah/collar</span><span>+Rp 8.000/pcs</span></div>
+      <div class="var-rule"><span>Bagian dalam (inner print)</span><span>+Rp 10.000/pcs</span></div>
+      <div class="var-rule"><span>All-over / repeat pattern</span><span>Custom quote</span></div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--gold);margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:2px">FORMULA HARGA FINAL</h3>
+  <div style="background:#111;padding:20px;margin-top:12px;font-family:var(--mono);font-size:13px;color:#ccc;line-height:2.2">
+    <span style="color:var(--accent)">HARGA FINAL / PCS</span> =<br>
+    &nbsp;&nbsp;[Harga Dasar Paket berdasarkan Tier Qty]<br>
+    &nbsp;&nbsp;+ [Tambah Warna × qty]<br>
+    &nbsp;&nbsp;+ [Upgrade Bahan × qty]<br>
+    &nbsp;&nbsp;+ [Finishing per pcs × qty]<br>
+    &nbsp;&nbsp;+ [Titik Sablon Tambahan × qty]<br>
+    <br>
+    <span style="color:var(--gold)">TOTAL ORDER</span> = HARGA FINAL / PCS × QTY TOTAL
+  </div>
+</div>
+</div>
+
+<!-- ==================== SECTION 4: SELF SERVICE ==================== -->
+<section id="selfservice">
+  <div class="section-label">SECTION 04 — CUSTOMER SELF-SERVICE SYSTEM</div>
+  <h2>Panduan Pilih Paket & Simulasi Harga</h2>
+  <p style="color:var(--mid);max-width:600px">Customer bisa menentukan paket sendiri, mengira-ngira harga, dan memahami proses tanpa harus tanya admin terlebih dahulu.</p>
+
+  <!-- DECISION TREE -->
+  <h3 style="margin-top:32px;margin-bottom:8px">🌳 Decision Tree — Pilih Paket</h3>
+  <div class="decision-tree">
+    <div class="dt-row">
+      <div class="dt-q">Q1. Berapa jumlah kaos yang kamu butuhkan?</div>
+      <div class="dt-a">
+        <div class="dt-option"><span class="tag tag-basic">BASIC</span> 12–24 pcs → semua paket tersedia</div>
+        <div class="dt-option"><span class="tag tag-premium">PREMIUM</span> 24+ pcs → semua paket tersedia, Premium mulai di sini</div>
+        <div class="dt-option"><span class="tag tag-custom">CUSTOM</span> 500+ pcs → langsung ke paket Custom untuk harga terbaik</div>
+      </div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-q">Q2. Seberapa detail desain kamu?</div>
+      <div class="dt-a">
+        <div class="dt-option"><span class="tag tag-basic">BASIC</span> 1 warna, desain sederhana → Paket Basic cukup</div>
+        <div class="dt-option"><span class="tag tag-standard">STANDARD</span> 2–4 warna, atau full color foto/gradasi → Paket Standard</div>
+        <div class="dt-option"><span class="tag tag-premium">PREMIUM</span> Full color + teks bordir / efek timbul → Paket Premium</div>
+      </div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-q">Q3. Di mana saja posisi sablon?</div>
+      <div class="dt-a">
+        <div class="dt-option"><span class="tag tag-basic">BASIC</span> 1 posisi saja (depan atau belakang) → Basic</div>
+        <div class="dt-option"><span class="tag tag-standard">STANDARD</span> 2 posisi (depan + belakang/lengan) → Standard</div>
+        <div class="dt-option"><span class="tag tag-premium">PREMIUM</span> 3–4 posisi atau kombinasi bordir → Premium</div>
+      </div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-q">Q4. Bahan apa yang kamu mau?</div>
+      <div class="dt-a">
+        <div class="dt-option"><span class="tag tag-basic">BASIC</span> Cotton 20s/24s → tersedia di Basic & Standard</div>
+        <div class="dt-option"><span class="tag tag-standard">STANDARD</span> Cotton 30s combed → tersedia mulai Standard</div>
+        <div class="dt-option"><span class="tag tag-premium">PREMIUM</span> Lacoste / Drill / Oxford / Cotton double → Premium wajib</div>
+      </div>
+    </div>
+    <div class="dt-row" style="border:none">
+      <div class="dt-q">Q5. Perlu finishing khusus?</div>
+      <div class="dt-a">
+        <div class="dt-option"><span class="tag tag-basic">BASIC</span> Tidak perlu label / packing → Basic atau Standard</div>
+        <div class="dt-option"><span class="tag tag-standard">STANDARD</span> Perlu label cutting saja → Standard + add-on</div>
+        <div class="dt-option"><span class="tag tag-premium">PREMIUM</span> Label bordir + packing individual → Premium</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMULATOR -->
+  <div class="sim-box">
+    <h3>🧮 SIMULASI HARGA — Kalkulator Estimasi</h3>
+    <p style="font-size:12px;color:#777;margin-bottom:20px;font-family:var(--mono)">Pilih opsi di bawah → harga akan muncul otomatis (estimasi, harga final via admin)</p>
+    <div class="sim-row">
+      <div class="sim-field">
+        <label>PAKET</label>
+        <select id="sim-paket" onchange="hitung()">
+          <option value="basic">BASIC</option>
+          <option value="standard" selected>STANDARD</option>
+          <option value="premium">PREMIUM</option>
+        </select>
+      </div>
+      <div class="sim-field">
+        <label>QTY (PCS)</label>
+        <input type="number" id="sim-qty" value="24" min="12" step="1" oninput="hitung()">
+      </div>
+      <div class="sim-field">
+        <label>TAMBAH WARNA (PLASTISOL)</label>
+        <select id="sim-warna" onchange="hitung()">
+          <option value="0">Tidak / DTF Full Color (+0)</option>
+          <option value="3000">2 Warna (+Rp 3.000/pcs)</option>
+          <option value="5500">3 Warna (+Rp 5.500/pcs)</option>
+          <option value="8000">4 Warna (+Rp 8.000/pcs)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-field">
+        <label>UPGRADE BAHAN</label>
+        <select id="sim-bahan" onchange="hitung()">
+          <option value="0">Default (sesuai paket)</option>
+          <option value="5000">Cotton 24s (+Rp 5.000)</option>
+          <option value="10000">Cotton 30s Combed (+Rp 10.000)</option>
+          <option value="25000">Lacoste / Polo (+Rp 25.000)</option>
+          <option value="30000">Drill / Oxford (+Rp 30.000)</option>
+        </select>
+      </div>
+      <div class="sim-field">
+        <label>FINISHING</label>
+        <select id="sim-finishing" onchange="hitung()">
+          <option value="0">Tidak Ada</option>
+          <option value="2000">Label Cutting (+Rp 2.000)</option>
+          <option value="7000">Label Woven (+Rp 5.000) + Cutting</option>
+          <option value="7500">Polybag Per Pcs (+Rp 2.500)</option>
+          <option value="12500">Label + Polybag + Hangtag (+Rp 9.000)</option>
+        </select>
+      </div>
+      <div class="sim-field">
+        <label>TITIK TAMBAHAN</label>
+        <select id="sim-titik" onchange="hitung()">
+          <option value="0">Tidak Ada</option>
+          <option value="5000">+1 Titik Lengan/Dada (+Rp 5.000)</option>
+          <option value="10000">+2 Titik (+Rp 10.000)</option>
+          <option value="18000">+3 Titik (+Rp 15.000)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sim-result" id="sim-result">
+      <div class="sim-result-item">
+        <div class="lbl">HARGA / PCS</div>
+        <div class="val" id="res-pcs">—</div>
+      </div>
+      <div class="sim-result-item">
+        <div class="lbl">TOTAL ORDER</div>
+        <div class="val" id="res-total">—</div>
+      </div>
+      <div class="sim-result-item">
+        <div class="lbl">ESTIMASI SELESAI</div>
+        <div class="val" id="res-waktu" style="font-size:14px;color:var(--accent2)">—</div>
+      </div>
+    </div>
+    <button class="sim-btn" onclick="hitung()">⟳ HITUNG ULANG</button>
+    <p style="font-size:10px;color:#444;margin-top:10px;font-family:var(--mono)">* Estimasi saja. Harga final dikonfirmasi admin setelah brief lengkap diterima.</p>
+  </div>
+
+  <!-- FAQ -->
+  <h3 style="margin-top:40px;margin-bottom:4px">❓ FAQ Customer — Berbasis Decision</h3>
+  <div class="faq-item">
+    <div class="faq-q">Apa bedanya DTF, Plastisol, Polyflex, dan Bordir?</div>
+    <div class="faq-a">Kamu tidak perlu tahu teknisnya! Yang penting: <strong>DTF</strong> = full color otomatis, tajam, cocok untuk foto/gradasi. <strong>Plastisol</strong> = warna solid tegas, tahan lama, cocok untuk logo sederhana. <strong>Polyflex</strong> = tampilan premium matte/glossy, sering untuk nama/nomor. <strong>Bordir</strong> = timbul, eksklusif, cocok untuk logo seragam formal. Kami yang rekomendasikan teknik terbaik sesuai desain kamu.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Minimal order berapa pcs?</div>
+    <div class="faq-a">Minimal <strong>12 pcs</strong> untuk Paket Basic dan Standard. Paket Premium minimal <strong>24 pcs</strong>. Untuk order di bawah 12 pcs, bisa ke Paket Custom dengan harga yang disesuaikan (biasanya lebih mahal per pcs).</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Apakah bisa campur ukuran (S, M, L, XL)?</div>
+    <div class="faq-a">Ya, bisa campur ukuran dalam satu order asalkan total qty memenuhi minimum. Pembagian ukuran dicantumkan di form order.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Desain belum ada, bisa dibuatkan?</div>
+    <div class="faq-a">Bisa dengan biaya tambahan. Jasa desain: <strong>Rp 75.000–Rp 200.000</strong> tergantung kompleksitas. Proses desain 1–2 hari kerja sebelum masuk produksi.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Berapa lama proses produksi?</div>
+    <div class="faq-a">Basic: <strong>5–7 hari kerja</strong>. Standard: <strong>7–10 hari kerja</strong>. Premium: <strong>10–14 hari kerja</strong>. Hitungan hari kerja dimulai setelah DP masuk + desain fix + brief lengkap disetujui.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Berapa persen DP yang harus dibayar?</div>
+    <div class="faq-a">DP <strong>50% di muka</strong> sebelum produksi dimulai. Pelunasan sebelum atau saat pengiriman/pengambilan barang.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Apakah ada garansi jika hasilnya tidak sesuai?</div>
+    <div class="faq-a">Ada, dengan syarat: desain sudah di-approve, brief sudah lengkap, dan bukti kecacatan produksi (bukan kerusakan pemakaian) dilaporkan dalam <strong>3 hari kerja</strong> setelah barang diterima.</div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: PLATFORM ==================== -->
+<section id="platform">
+  <div class="section-label">SECTION 05 — MULTI-PLATFORM FORMAT</div>
+  <h2>Format Output Multi Platform</h2>
+
+  <div class="platform-grid">
+    <div class="platform-card pdf">
+      <div class="platform-icon">📄</div>
+      <h3>PDF KATALOG</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:4px">Closing-oriented. Dikirim via WA/email ke leads.</p>
+      <ul>
+        <li><strong>Halaman 1:</strong> Cover + tagline + kontak</li>
+        <li><strong>Halaman 2:</strong> Panduan singkat 3 paket (visual card)</li>
+        <li><strong>Halaman 3:</strong> Tabel harga per paket per qty</li>
+        <li><strong>Halaman 4:</strong> Tabel add-on & finishing</li>
+        <li><strong>Halaman 5:</strong> FAQ 5 poin terpenting</li>
+        <li><strong>Halaman 6:</strong> Cara order + QR link form</li>
+        <li><strong>Ukuran:</strong> A4, portrait, max 2MB</li>
+        <li><strong>Update:</strong> Versi baru tiap revisi harga besar</li>
+        <li><strong>Footer:</strong> Versi + tanggal update + no. telp</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Tools:</strong> Canva Pro / Adobe InDesign. Template modular: ganti angka di satu tempat.</div>
+    </div>
+
+    <div class="platform-card notion">
+      <div class="platform-icon">🗂️</div>
+      <h3>NOTION / GOOGLE SHEET</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:4px">Database + operasional. Real-time update.</p>
+      <ul>
+        <li><strong>Tab DATABASE:</strong> Semua data harga mentah</li>
+        <li><strong>Tab PAKET:</strong> Detail paket + aturan</li>
+        <li><strong>Tab ORDER:</strong> Tracking order masuk</li>
+        <li><strong>Tab PRODUKSI:</strong> Status per job</li>
+        <li><strong>Tab LOG:</strong> Riwayat perubahan harga</li>
+        <li><strong>Notion Publik:</strong> FAQ + panduan pilih paket</li>
+        <li><strong>Notion Internal:</strong> SOP + brief template</li>
+        <li><strong>Update:</strong> Real-time, tidak perlu cetak ulang</li>
+        <li><strong>Akses:</strong> Owner (semua), Admin (terbatas), Customer (publik only)</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Link Publik Notion</strong> bisa dibagi ke customer → mereka self-service tanpa tanya admin.</div>
+    </div>
+
+    <div class="platform-card ig">
+      <div class="platform-icon">📱</div>
+      <h3>INSTAGRAM CAROUSEL</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:4px">Awareness + conversion. Per paket 1 carousel.</p>
+      <ul>
+        <li><strong>Slide 1:</strong> Hook visual (problem/desire)</li>
+        <li><strong>Slide 2:</strong> Nama paket + harga mulai dari...</li>
+        <li><strong>Slide 3:</strong> Apa yang didapat (benefit visual)</li>
+        <li><strong>Slide 4:</strong> Cocok untuk siapa (target segment)</li>
+        <li><strong>Slide 5:</strong> Contoh hasil (mockup/foto)</li>
+        <li><strong>Slide 6:</strong> CTA order + cara pesan</li>
+        <li><strong>Format:</strong> 1:1 (1080×1080) atau 4:5</li>
+        <li><strong>Total carousel:</strong> 3 per paket = 9–12 post</li>
+        <li><strong>Caption:</strong> Template per paket, tinggal update</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px"><strong>Jadwal posting:</strong> 1 carousel per minggu, rotasi 3 paket. Selalu ada CTA link Notion/WA.</div>
+    </div>
+  </div>
+
+  <!-- IG PREVIEW -->
+  <h3 style="margin-top:40px;margin-bottom:12px">Preview Struktur Carousel Instagram — Paket Standard</h3>
+  <div class="ig-preview">
+    <div class="ig-slide s1">
+      <div class="ig-bg-text">01</div>
+      <div class="ig-slide-num">1/6</div>
+      <h3>Kaos bisnismu masih sering salah ukuran & warna pudar?</h3>
+      <p>MASALAH YANG SERING TERJADI</p>
+    </div>
+    <div class="ig-slide s2">
+      <div class="ig-bg-text">STD</div>
+      <div class="ig-slide-num">2/6</div>
+      <h3>PAKET STANDARD<br>Mulai Rp 45.000/pcs</h3>
+      <p>min. 12 pcs · full color · 2 titik sablon</p>
+    </div>
+    <div class="ig-slide s3">
+      <div class="ig-bg-text">✓</div>
+      <div class="ig-slide-num">3/6</div>
+      <h3>Yang kamu dapat di paket ini</h3>
+      <p>DTF full color · 2 titik · cotton 20s</p>
+    </div>
+    <div class="ig-slide s4">
+      <div class="ig-bg-text">👥</div>
+      <div class="ig-slide-num">4/6</div>
+      <h3>Cocok untuk brand lokal, toko online & reseller</h3>
+      <p>SIAPA YANG COCOK PAKAI INI?</p>
+    </div>
+    <div class="ig-slide s5">
+      <div class="ig-bg-text">📸</div>
+      <div class="ig-slide-num">5/6</div>
+      <h3>Hasil produksi paket Standard</h3>
+      <p>LIHAT CONTOH NYATA</p>
+    </div>
+    <div class="ig-slide s6">
+      <div class="ig-bg-text">→</div>
+      <div class="ig-slide-num">6/6</div>
+      <h3>Order sekarang<br>via WA atau link di bio</h3>
+      <p>RESPON DALAM 1 JAM</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: UPDATE SYSTEM ==================== -->
+<section id="update">
+  <div class="section-label">SECTION 06 — UPDATE & FLEXIBILITY SYSTEM</div>
+  <h2>Sistem Update Modular</h2>
+  <p style="color:var(--mid);max-width:700px">Harga dan paket bisa diubah kapan saja tanpa merusak struktur sistem. Perubahan satu titik otomatis berdampak ke semua output.</p>
+
+  <div class="update-grid">
+    <div class="update-card">
+      <h3>📊 Update Harga</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:12px">Ubah di Google Sheet tab DATABASE → semua kalkulasi ikut berubah</p>
+      <div class="code-block"><span class="comment">// Struktur Database Harga</span>
+<span class="key">PAKET_ID</span>   : <span class="val">STD</span>
+<span class="key">NAMA</span>       : <span class="val">STANDARD</span>
+<span class="key">HARGA_12</span>   : <span class="val">65000</span>  <span class="comment">← ubah di sini</span>
+<span class="key">HARGA_25</span>   : <span class="val">60000</span>
+<span class="key">HARGA_50</span>   : <span class="val">55000</span>
+<span class="key">HARGA_100</span>  : <span class="val">50000</span>
+<span class="key">HARGA_200</span>  : <span class="val">45000</span>
+<span class="key">UPDATE_DATE</span>: <span class="val">2025-01-15</span>
+<span class="key">UPDATE_BY</span>  : <span class="val">owner</span></div>
+      <div class="note-box" style="margin-top:8px"><strong>Setelah update:</strong> PDF katalog perlu di-export ulang. Notion otomatis update jika pakai formula.</div>
+    </div>
+
+    <div class="update-card">
+      <h3>➕ Tambah / Hapus Paket</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:12px">Setiap paket adalah "blok" mandiri. Tambah baris baru di database.</p>
+      <div class="code-block"><span class="comment">// Cara tambah paket baru</span>
+<span class="key">STEP 1</span>: <span class="val">Tambah baris di tab DATABASE</span>
+<span class="key">STEP 2</span>: <span class="val">Isi semua field wajib</span>
+<span class="key">STEP 3</span>: <span class="val">Tambah di tab PAKET</span>
+<span class="key">STEP 4</span>: <span class="val">Buat section baru di Notion</span>
+<span class="key">STEP 5</span>: <span class="val">Buat slide IG carousel baru</span>
+<span class="key">STEP 6</span>: <span class="val">Update PDF versi baru</span>
+<span class="comment">// Total waktu: ~2–4 jam</span></div>
+      <div class="note-box" style="margin-top:8px"><strong>Hapus paket:</strong> Set status = INACTIVE di database. Jangan hapus baris (untuk histori).</div>
+    </div>
+
+    <div class="update-card">
+      <h3>📋 Log Perubahan</h3>
+      <p style="font-size:12px;color:var(--mid);margin-bottom:12px">Semua perubahan dicatat di tab LOG untuk audit & referensi dispute.</p>
+      <div class="code-block"><span class="comment">// Format Log Entry</span>
+<span class="key">DATE</span>    : <span class="val">2025-03-01</span>
+<span class="key">TYPE</span>    : <span class="val">HARGA_UPDATE</span>
+<span class="key">PAKET</span>   : <span class="val">STANDARD</span>
+<span class="key">FIELD</span>   : <span class="val">HARGA_12</span>
+<span class="key">OLD_VAL</span> : <span class="val">60000</span>
+<span class="key">NEW_VAL</span> : <span class="val">65000</span>
+<span class="key">REASON</span>  : <span class="val">Naik bahan baku</span>
+<span class="key">BY</span>      : <span class="val">owner</span></div>
+      <div class="note-box" style="margin-top:8px"><strong>Gunakan LOG</strong> saat ada customer komplain soal harga lama. Bukti otomatis tersedia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 7: ORDER FLOW ==================== -->
+<div class="chat-section" id="order">
+<div class="chat-inner">
+  <div class="section-label">SECTION 07 — ORDER INTEGRATION & CHAT TEMPLATE</div>
+  <h2>Alur Order + Template Chat Admin</h2>
+
+  <div class="flow-grid" style="margin-bottom:32px">
+    <div class="flow-step">
+      <div class="flow-num">01</div>
+      <div><h3>Customer Melihat Katalog</h3><p>Via IG carousel / PDF / Notion publik → sudah self-service, tidak perlu tanya paket</p></div>
+      <span class="flow-tag tag-auto">OTOMATIS</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">02</div>
+      <div><h3>Customer Mengisi Form Order</h3><p>Google Form / link Notion form → nama, paket, qty, desain, deadline, kontak</p></div>
+      <span class="flow-tag tag-system">SISTEM</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">03</div>
+      <div><h3>Admin Menerima Notifikasi</h3><p>Form terisi → notif masuk ke WA/email admin. Admin cek dalam 1 jam kerja.</p></div>
+      <span class="flow-tag tag-auto">OTOMATIS</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">04</div>
+      <div><h3>Admin Kirim Penawaran Final</h3><p>Gunakan template chat → kirim harga final + detail + instruksi DP</p></div>
+      <span class="flow-tag tag-manual">ADMIN</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">05</div>
+      <div><h3>Customer Bayar DP 50%</h3><p>Kirim bukti transfer → admin konfirmasi → masuk antrian produksi</p></div>
+      <span class="flow-tag tag-manual">CUSTOMER</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">06</div>
+      <div><h3>Brief Produksi Dibuat</h3><p>Admin isi form brief → otomatis tersimpan di tab PRODUKSI Google Sheet</p></div>
+      <span class="flow-tag tag-system">SISTEM</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">07</div>
+      <div><h3>Produksi Berjalan</h3><p>Tim produksi lihat brief → update status di Google Sheet → owner bisa monitor</p></div>
+      <span class="flow-tag tag-manual">PRODUKSI</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">08</div>
+      <div><h3>QC + Foto Hasil</h3><p>Foto sebelum kirim → kirim ke customer → konfirmasi → pelunasan → kirim</p></div>
+      <span class="flow-tag tag-manual">QC</span>
+    </div>
+  </div>
+
+  <h3 style="color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:2px;margin-bottom:12px">TEMPLATE CHAT ADMIN — PENAWARAN AWAL</h3>
+  <div class="chat-box">Halo, <span class="var">[NAMA CUSTOMER]</span>! 👋
+
+Makasih udah tertarik sama layanan sablon kami. Berikut penawaran lengkap untuk orderanmu ya:
+
+──────────────────────────────
+<span class="var">📋 DETAIL PENAWARAN</span>
+──────────────────────────────
+Paket      : <span class="var">[NAMA PAKET]</span>
+Qty        : <span class="var">[QTY]</span> pcs
+Bahan      : <span class="var">[JENIS BAHAN]</span>
+Teknik     : <span class="var">[TEKNIK SABLON]</span>
+Posisi     : <span class="var">[TITIK SABLON]</span>
+Finishing  : <span class="var">[ADA/TIDAK + DETAIL]</span>
+
+──────────────────────────────
+<span class="var">💰 RINCIAN HARGA</span>
+──────────────────────────────
+Harga dasar  : Rp <span class="var">[HARGA/PCS]</span>/pcs
+Add-on       : Rp <span class="var">[ADDON/PCS]</span>/pcs
+Total/pcs    : Rp <span class="var">[TOTAL/PCS]</span>/pcs
+TOTAL ORDER  : Rp <span class="var">[GRAND TOTAL]</span>
+
+──────────────────────────────
+<span class="var">📅 ESTIMASI & SYARAT</span>
+──────────────────────────────
+Estimasi selesai : <span class="var">[X]</span> hari kerja setelah DP & desain fix
+DP yang dibutuhkan: Rp <span class="var">[50% TOTAL]</span> (50%)
+
+<span class="comment">──────────────────────────────</span>
+<span class="comment">⚠️ Catatan: Harga berlaku 3 hari. Penawaran ini</span>
+<span class="comment">berdasarkan brief yang diterima. Jika ada perubahan</span>
+<span class="comment">spesifikasi, harga bisa berubah.</span>
+<span class="comment">──────────────────────────────</span>
+
+Apakah ada pertanyaan atau mau langsung lanjut? 😊
+Kalau setuju, silakan transfer DP ke rekening:
+<span class="var">[NAMA BANK] [NO. REKENING] a.n. [NAMA]</span></div>
+
+  <h3 style="color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:2px;margin:24px 0 12px">FORMAT BRIEF PRODUKSI — INTERNAL</h3>
+  <div class="brief-box">
+<span class="field">═══════════════════════════════════════════</span>
+<span class="field">            BRIEF PRODUKSI — JOB #</span><span class="value">[AUTO-ID]</span>
+<span class="field">═══════════════════════════════════════════</span>
+
+<span class="field">TGL MASUK      :</span> <span class="value">[TANGGAL]</span>
+<span class="field">ADMIN PIC      :</span> <span class="value">[NAMA ADMIN]</span>
+<span class="field">DEADLINE KIRIM :</span> <span class="value">[TANGGAL]</span>
+
+<span class="field">─── CUSTOMER ───────────────────────────────</span>
+<span class="field">NAMA           :</span> <span class="value">[NAMA]</span>
+<span class="field">KONTAK         :</span> <span class="value">[NO. WA]</span>
+<span class="field">ALAMAT KIRIM   :</span> <span class="value">[ALAMAT]</span>
+
+<span class="field">─── PRODUK ──────────────────────────────────</span>
+<span class="field">PAKET          :</span> <span class="value">[BASIC/STANDARD/PREMIUM/CUSTOM]</span>
+<span class="field">QTY TOTAL      :</span> <span class="value">[X] pcs</span>
+<span class="field">SIZE BREAKDOWN :</span> <span class="value">S:[X] M:[X] L:[X] XL:[X] XXL:[X]</span>
+<span class="field">BAHAN          :</span> <span class="value">[JENIS BAHAN]</span>
+<span class="field">WARNA BAJU     :</span> <span class="value">[WARNA(S)]</span>
+
+<span class="field">─── SABLON ──────────────────────────────────</span>
+<span class="field">TEKNIK         :</span> <span class="value">[DTF / PLASTISOL / POLYFLEX / BORDIR]</span>
+<span class="field">TITIK SABLON   :</span> <span class="value">[DAFTAR POSISI + UKURAN]</span>
+<span class="field">JUMLAH WARNA   :</span> <span class="value">[X warna]</span>
+<span class="field">FILE DESAIN    :</span> <span class="value">[LINK GOOGLE DRIVE]</span>
+<span class="field">APPROVED BY    :</span> <span class="value">[NAMA ADMIN + TANGGAL]</span>
+
+<span class="field">─── FINISHING ───────────────────────────────</span>
+<span class="field">LABEL          :</span> <span class="value">[ADA/TIDAK + SPEK]</span>
+<span class="field">PACKING        :</span> <span class="value">[POLYBAG/KARDUS/STANDAR]</span>
+<span class="field">LAINNYA        :</span> <span class="value">[HANGTAG/NOMOR/DLL]</span>
+
+<span class="field">─── PEMBAYARAN ──────────────────────────────</span>
+<span class="field">TOTAL          :</span> <span class="value">Rp [AMOUNT]</span>
+<span class="field">DP MASUK       :</span> <span class="value">Rp [AMOUNT] — TGL [TGL]</span>
+<span class="field">SISA           :</span> <span class="value">Rp [AMOUNT]</span>
+
+<span class="field">─── CATATAN KHUSUS ──────────────────────────</span>
+<span class="value">[TULIS CATATAN PRODUKSI / PERMINTAAN KHUSUS]</span>
+<span class="field">═══════════════════════════════════════════</span></div>
+</div>
+</div>
+
+<!-- ==================== SECTION 8: QC ==================== -->
+<section id="qc">
+  <div class="section-label">SECTION 08 — ANTI-ERROR & QUALITY CONTROL</div>
+  <h2>Sistem Anti Error & QC</h2>
+
+  <div class="risk-grid">
+    <div class="risk-card high">
+      <div class="risk-level">⚠ RISIKO TINGGI</div>
+      <h3>Desain tidak sesuai ekspektasi customer</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Customer membayangkan sesuatu yang berbeda dari file desain yang dikirim. Paling sering terjadi di paket Premium/Custom.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Wajib kirim mockup digital (preview di kaos) sebelum produksi. Customer tanda tangan/balas "SETUJU" via WA. Simpan bukti approval. Produksi hanya dimulai setelah ada konfirmasi tertulis.
+      </div>
+    </div>
+
+    <div class="risk-card high">
+      <div class="risk-level">⚠ RISIKO TINGGI</div>
+      <h3>Salah size breakdown / jumlah pcs</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Customer minta S:5, M:10, L:7 — tapi admin input salah atau tidak dicek ulang oleh customer.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Form order wajib ada tabel size breakdown. Admin harus echo kembali rincian size di penawaran tertulis. Customer wajib konfirmasi rincian size sebelum DP diterima.
+      </div>
+    </div>
+
+    <div class="risk-card med">
+      <div class="risk-level">⚡ RISIKO SEDANG</div>
+      <h3>Warna sablon berbeda dari ekspektasi</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Warna di layar (RGB) berbeda dengan hasil cetak/sablon (CMYK/Pantone). Terutama untuk teknik plastisol.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Cantumkan disclaimer warna di brief & penawaran. Untuk order premium: tawarkan cetak sample 1 pcs (+biaya) sebelum produksi massal. Gunakan kode Pantone di brief.
+      </div>
+    </div>
+
+    <div class="risk-card med">
+      <div class="risk-level">⚡ RISIKO SEDANG</div>
+      <h3>Deadline meleset karena info tidak lengkap</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Produksi terlambat mulai karena customer belum kirim desain final, atau brief tidak lengkap saat DP masuk.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Hitungan deadline dimulai H+1 setelah semua syarat terpenuhi: DP masuk + desain final + brief lengkap + approval mockup. Stated jelas di penawaran. Auto-reminder jika desain belum masuk dalam 24 jam setelah DP.
+      </div>
+    </div>
+
+    <div class="risk-card low">
+      <div class="risk-level">✓ RISIKO RENDAH</div>
+      <h3>Customer tidak paham paket → salah pilih</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Customer order Basic tapi ternyata butuh spesifikasi Standard. Baru ketahuan setelah produksi dimulai.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Admin wajib validasi kesesuaian paket vs kebutuhan di tahap penawaran. Jika tidak sesuai, admin rekomendasikan upgrade sebelum DP diterima. Checklist validasi 5 poin di SOP admin.
+      </div>
+    </div>
+
+    <div class="risk-card low">
+      <div class="risk-level">✓ RISIKO RENDAH</div>
+      <h3>Revisi berulang tanpa batas</h3>
+      <p style="font-size:12.5px;color:var(--mid)">Customer terus meminta revisi desain melebihi batas yang disepakati, menghambat jadwal produksi.</p>
+      <div class="risk-solution">
+        <strong>SOLUSI SISTEM:</strong>
+        Batas revisi dicantumkan di paket (Basic: 1x, Standard: 2x, Premium: 3x). Revisi ke-n+1 dikenakan biaya Rp 50.000/revisi. Dinyatakan di penawaran. Revisi hanya untuk kesalahan teknis, bukan ganti konsep.
+      </div>
+    </div>
+  </div>
+
+  <!-- QC CHECKLIST -->
+  <h3 style="margin-top:40px;margin-bottom:12px">✅ QC Checklist Sebelum Kirim (Per Order)</h3>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2px">
+    <div style="background:var(--card);padding:20px">
+      <h3 style="font-size:13px;margin-bottom:12px">Produksi</h3>
+      <div style="font-size:12.5px;line-height:2.2">
+        ☐ Jumlah pcs sesuai order<br>
+        ☐ Size breakdown sesuai<br>
+        ☐ Warna baju sesuai brief<br>
+        ☐ Posisi sablon sesuai mockup<br>
+        ☐ Ukuran sablon sesuai spek<br>
+        ☐ Tidak ada cacat sablon (bolong, blur, pecah)<br>
+        ☐ Teknik sablon sesuai paket<br>
+        ☐ Finishing sesuai order (label, packing)
+      </div>
+    </div>
+    <div style="background:var(--card);padding:20px">
+      <h3 style="font-size:13px;margin-bottom:12px">Administrasi & Pengiriman</h3>
+      <div style="font-size:12.5px;line-height:2.2">
+        ☐ Foto hasil dikirim ke customer<br>
+        ☐ Customer konfirmasi via WA<br>
+        ☐ Pelunasan sudah masuk<br>
+        ☐ Alamat pengiriman diverifikasi<br>
+        ☐ Resi tersedia setelah kirim<br>
+        ☐ Resi dikirim ke customer<br>
+        ☐ Status di Google Sheet diupdate<br>
+        ☐ Order ditandai SELESAI
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 9: EFISIENSI ==================== -->
+<section id="efisiensi">
+  <div class="section-label">SECTION 09 — OPERATIONAL EFFICIENCY & SCALING</div>
+  <h2>Strategi Efisiensi Operasional</h2>
+
+  <div class="eff-grid">
+    <div class="eff-card">
+      <div class="eff-metric red">-70%</div>
+      <div class="eff-label">Estimasi pengurangan pertanyaan repetitif ke admin</div>
+      <div class="eff-detail">
+        <ul>
+          <li>Sebelum: 15–20 pertanyaan WA/hari</li>
+          <li>Sesudah: 4–6 pertanyaan (hanya yang unik)</li>
+          <li>FAQ Notion menjawab 80% pertanyaan standar</li>
+          <li>Simulator harga = tanpa tanya harga dulu</li>
+          <li>Decision tree = customer sudah pilih paket</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="eff-card">
+      <div class="eff-metric blue">3×</div>
+      <div class="eff-label">Kapasitas order yang bisa dihandle 1 admin</div>
+      <div class="eff-detail">
+        <ul>
+          <li>Template chat: penawaran dalam 5 menit</li>
+          <li>Brief auto-fill dari form order</li>
+          <li>Status tracking via Sheet, tidak perlu dicek manual</li>
+          <li>Tidak ada penjelasan paket berulang</li>
+          <li>Proses duplikasi order serial lebih cepat</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="eff-card">
+      <div class="eff-metric green">100%</div>
+      <div class="eff-label">Konsistensi output antar admin & shift</div>
+      <div class="eff-detail">
+        <ul>
+          <li>Template chat = tidak ada versi berbeda</li>
+          <li>Brief produksi standar = tim produksi tidak bingung</li>
+          <li>SOP di Notion = onboarding admin baru lebih cepat</li>
+          <li>Harga dari Database = tidak ada harga ngawur</li>
+          <li>QC checklist = standar kualitas terjaga</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <h3 style="margin-top:40px;margin-bottom:12px">📊 KPI Sistem & Target Evaluasi</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-num">&lt;1 jam</div>
+      <div class="kpi-lbl">Waktu respon penawaran setelah form masuk</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">&lt;5%</div>
+      <div class="kpi-lbl">Tingkat order yang perlu revisi produksi</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">&gt;90%</div>
+      <div class="kpi-lbl">Order selesai tepat atau sebelum deadline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">&lt;3</div>
+      <div class="kpi-lbl">Rata-rata pertanyaan per order (sebelum DP)</div>
+    </div>
+  </div>
+
+  <!-- SCALING ROADMAP -->
+  <h3 style="margin-top:40px;margin-bottom:12px">🚀 Roadmap Scaling</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">
+    <div style="background:var(--card);padding:24px;border-top:4px solid var(--accent)">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:8px">FASE 1 — SEKARANG</div>
+      <h3 style="font-size:14px;margin-bottom:12px">Foundation (0–3 Bulan)</h3>
+      <p style="font-size:12px;color:var(--mid);line-height:1.8">
+        ✓ Sistem katalog ini live<br>
+        ✓ Google Sheet database aktif<br>
+        ✓ Template chat dipakai admin<br>
+        ✓ Notion publik live<br>
+        ✓ 3 carousel IG diposting<br>
+        ✓ Semua admin onboarding SOP
+      </p>
+    </div>
+    <div style="background:var(--card);padding:24px;border-top:4px solid var(--accent2)">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--accent2);letter-spacing:2px;margin-bottom:8px">FASE 2 — GROWTH</div>
+      <h3 style="font-size:14px;margin-bottom:12px">Optimization (3–9 Bulan)</h3>
+      <p style="font-size:12px;color:var(--mid);line-height:1.8">
+        → Chatbot WA semi-otomatis (Kommo / WATI)<br>
+        → Google Form → Sheet → notif otomatis<br>
+        → Katalog digital interaktif (Canva link)<br>
+        → Sistem invoice otomatis<br>
+        → Retargeting customer repeat order<br>
+        → Dashboard order real-time
+      </p>
+    </div>
+    <div style="background:var(--card);padding:24px;border-top:4px solid var(--gold)">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">FASE 3 — SCALE</div>
+      <h3 style="font-size:14px;margin-bottom:12px">Full System (9–18 Bulan)</h3>
+      <p style="font-size:12px;color:var(--mid);line-height:1.8">
+        → Website dengan kalkulator harga live<br>
+        → Order management system (OMS) custom<br>
+        → Customer portal (track order sendiri)<br>
+        → Integrasi marketplace (Tokopedia/Shopee)<br>
+        → Sistem loyalty & repeat order<br>
+        → Laporan keuangan otomatis
+      </p>
+    </div>
+  </div>
+
+  <div class="print-note">
+    📌 DOKUMEN INI — SISTEM KATALOG SABLON v1.0 | Dibuat untuk skala UMKM–Menengah Indonesia | Update terakhir: 2025 | Semua angka dapat disesuaikan di Layer A (Database) tanpa mengubah struktur sistem.
+  </div>
+</section>
+
+<script>
+  // PRICE TABLES
+  const prices = {
+    basic:    [45000, 42000, 38000, 35000, 32000],
+    standard: [65000, 60000, 55000, 50000, 45000],
+    premium:  [110000, 100000, 92000, 85000, 78000]
+  };
+  const waktu = {
+    basic: '5–7 hari kerja',
+    standard: '7–10 hari kerja',
+    premium: '10–14 hari kerja'
+  };
+
+  function getTierIndex(qty) {
+    if (qty < 25) return 0;
+    if (qty < 50) return 1;
+    if (qty < 100) return 2;
+    if (qty < 200) return 3;
+    return 4;
+  }
+
+  function fmt(n) {
+    return 'Rp ' + n.toLocaleString('id-ID');
+  }
+
+  function hitung() {
+    const paket = document.getElementById('sim-paket').value;
+    const qty = parseInt(document.getElementById('sim-qty').value) || 12;
+    const warna = parseInt(document.getElementById('sim-warna').value) || 0;
+    const bahan = parseInt(document.getElementById('sim-bahan').value) || 0;
+    const finishing = parseInt(document.getElementById('sim-finishing').value) || 0;
+    const titik = parseInt(document.getElementById('sim-titik').value) || 0;
+
+    const base = prices[paket][getTierIndex(qty)];
+    const perPcs = base + warna + bahan + finishing + titik;
+    const total = perPcs * qty;
+
+    document.getElementById('res-pcs').textContent = fmt(perPcs);
+    document.getElementById('res-total').textContent = fmt(total);
+    document.getElementById('res-waktu').textContent = waktu[paket];
+  }
+
+  // NAV active
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const links = document.querySelectorAll('nav a');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    links.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // Init
+  hitung();
+</script>
+</body>
+</html>
+
+  
+  
+  <!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
